@@ -204,6 +204,18 @@
 
       const totalLikes = useMemo(() => Object.values(likes).filter(c => c > 0).length, [likes]);
 
+      function toggleLike(photoId) {
+        setLikes(curr => {
+          const updated = { ...curr };
+          if (updated[photoId]) {
+            delete updated[photoId];
+          } else {
+            updated[photoId] = 1;
+          }
+          return updated;
+        });
+      }
+
       return (
         <main className="gallery-page">
           <header className="site-header">
@@ -259,7 +271,7 @@
                 photo={photo} 
                 index={i} 
                 likes={likes[photo.id] || 0} 
-                onLike={() => setLikes(curr => ({ ...curr, [photo.id]: (curr[photo.id] || 0) + 1 }))}
+                onLike={() => toggleLike(photo.id)}
                 onOpenModal={setModalPhoto}
               />
             ))}
@@ -281,7 +293,7 @@
             <LightboxModal 
               photo={modalPhoto}
               likes={likes[modalPhoto.id] || 0}
-              onLike={() => setLikes(curr => ({ ...curr, [modalPhoto.id]: (curr[modalPhoto.id] || 0) + 1 }))}
+              onLike={() => toggleLike(modalPhoto.id)}
               onClose={() => setModalPhoto(null)}
             />
           )}

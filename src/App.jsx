@@ -252,8 +252,16 @@ function GalleryApp() {
     return () => observer.disconnect();
   }, [loadPage, hasMore, error, activeTab, searchQuery]);
 
-  function likePhoto(photoId) {
-    setLikes((current) => ({ ...current, [photoId]: (current[photoId] || 0) + 1 }));
+  function toggleLike(photoId) {
+    setLikes((current) => {
+      const updated = { ...current };
+      if (updated[photoId]) {
+        delete updated[photoId];
+      } else {
+        updated[photoId] = 1;
+      }
+      return updated;
+    });
   }
 
   // Filtered photos based on active tab and search query
@@ -340,7 +348,7 @@ function GalleryApp() {
             photo={photo} 
             index={index} 
             likes={likes[photo.id] || 0} 
-            onLike={() => likePhoto(photo.id)}
+            onLike={() => toggleLike(photo.id)}
             onOpenModal={(p) => setModalPhoto(p)}
           />
         ))}
@@ -396,7 +404,7 @@ function GalleryApp() {
         <LightboxModal 
           photo={modalPhoto}
           likes={likes[modalPhoto.id] || 0}
-          onLike={() => likePhoto(modalPhoto.id)}
+          onLike={() => toggleLike(modalPhoto.id)}
           onClose={() => setModalPhoto(null)}
         />
       )}
