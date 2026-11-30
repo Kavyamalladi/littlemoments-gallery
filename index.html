@@ -21,22 +21,30 @@
     const PAGE_SIZE = 12;
 
     const CURATED_ARCHIVE = [
-      { id: '1506744038136-46273834b3fb', author: 'Bailey Zindel', desc: 'Serene glacial valley in twilight' },
-      { id: '1511884642898-4c92249e20b6', author: 'Luca Bravo', desc: 'Misty alpine evergreen forest' },
-      { id: '1470071459604-3b5ec3a7fe05', author: 'Kalvis Zellis', desc: 'Fog drifting over mountain ridge' },
-      { id: '1441974231531-c6227db76b6e', author: 'Lukasz Szmigiel', desc: 'Morning golden rays piercing canopy' },
-      { id: '1472214103451-9374bd1c798e', author: 'Sébastien Biette', desc: 'Gentle green rolling pasture' },
-      { id: '1469474968028-56623f02e42e', author: 'David Marcu', desc: 'Solitary wanderer at dusk' },
-      { id: '1507525428034-b723cf961d3e', author: 'Sean Oulashin', desc: 'Quiet waves rolling over tropical shore' },
-      { id: '1477959858617-67f30bc75b82', author: 'Aleksandar Pasaric', desc: 'City lights waking at blue hour' },
-      { id: '1518791841217-8f162f1e1131', author: 'Kari Shea', desc: 'Warm sunbeam on a quiet afternoon' },
-      { id: '1494790108377-be9c29b29330', author: 'Stefanie Berk', desc: 'Natural light portrait' },
-      { id: '1486406146926-c627a92ad1ab', author: 'Simone Hutsch', desc: 'Geometry and glass architecture' },
-      { id: '1447752875215-b2761acb3c5d', author: 'Jeremy Thomas', desc: 'Vibrant autumn foliage over footbridge' },
-      { id: '1499750310107-5fef28a66643', author: 'Andrew Neel', desc: 'Minimalist morning studio work desk' },
-      { id: '1519681393784-d120267933ba', author: 'Benjamin Davies', desc: 'Starry sky over snow-capped peaks' },
-      { id: '1492691527719-9d1e07e534b4', author: 'Eberhard Grossgasteiger', desc: 'Quiet rain drops in mountain valley' },
-      { id: '1433086966358-54859d0ed716', author: 'Dustin Lee', desc: 'Lush canyon suspension bridge' }
+      { id: '1498050108023-c5249f4df085', author: 'Christopher Gower', desc: 'Minimalist workspace with modern laptop computer and coffee', tags: ['laptop', 'computer', 'macbook', 'desk', 'workspace', 'coding', 'coffee', 'tech'] },
+      { id: '1506744038136-46273834b3fb', author: 'Bailey Zindel', desc: 'Serene glacial valley in twilight mountains', tags: ['mountain', 'nature', 'landscape', 'valley', 'twilight', 'scenic'] },
+      { id: '1517694712202-14dd9538aa97', author: 'Ilya Pavlov', desc: 'Code editor open on laptop computer on wooden desk', tags: ['laptop', 'computer', 'code', 'programming', 'developer', 'screen', 'tech', 'desk'] },
+      { id: '1511884642898-4c92249e20b6', author: 'Luca Bravo', desc: 'Misty alpine evergreen forest and pines', tags: ['forest', 'trees', 'mist', 'alpine', 'fog', 'nature', 'evergreen'] },
+      { id: '1496181133206-80ce9b88a853', author: 'Ales Nesetril', desc: 'Sleek silver laptop on minimal creative design desk', tags: ['laptop', 'computer', 'macbook', 'desk', 'workspace', 'minimal', 'design'] },
+      { id: '1509042239860-f550ce710b93', author: 'Nate Dumlao', desc: 'Warm morning latte coffee with art in ceramic cup', tags: ['coffee', 'cafe', 'latte', 'morning', 'drink', 'cup', 'breakfast'] },
+      { id: '1470071459604-3b5ec3a7fe05', author: 'Kalvis Zellis', desc: 'Fog drifting over mountain ridge at sunrise', tags: ['mountain', 'fog', 'sunrise', 'ridge', 'clouds', 'nature'] },
+      { id: '1531297484001-80022131f5a1', author: 'Desola Lanre-Ologun', desc: 'High-tech laptop illuminated on modern dark workspace', tags: ['laptop', 'computer', 'technology', 'macbook', 'gadget', 'work', 'desk'] },
+      { id: '1441974231531-c6227db76b6e', author: 'Lukasz Szmigiel', desc: 'Morning golden rays piercing woodland canopy', tags: ['forest', 'sunlight', 'trees', 'nature', 'morning', 'woods'] },
+      { id: '1499750310107-5fef28a66643', author: 'Andrew Neel', desc: 'Minimalist morning studio work desk with laptop and notebook', tags: ['laptop', 'computer', 'desk', 'studio', 'notebook', 'workspace', 'coffee'] },
+      { id: '1472214103451-9374bd1c798e', author: 'Sébastien Biette', desc: 'Gentle green rolling pasture with wildflowers', tags: ['nature', 'field', 'meadow', 'pasture', 'green', 'landscape'] },
+      { id: '1507525428034-b723cf961d3e', author: 'Sean Oulashin', desc: 'Quiet turquoise waves rolling over tropical sandy shore', tags: ['ocean', 'beach', 'sea', 'water', 'tropical', 'sand', 'summer', 'waves'] },
+      { id: '1477959858617-67f30bc75b82', author: 'Aleksandar Pasaric', desc: 'Glowing city lights and modern skyline at blue hour', tags: ['city', 'skyline', 'architecture', 'urban', 'night', 'buildings'] },
+      { id: '1518791841217-8f162f1e1131', author: 'Kari Shea', desc: 'Warm sunbeam on a quiet cozy afternoon', tags: ['sunlight', 'warmth', 'indoor', 'cozy', 'peaceful'] },
+      { id: '1494790108377-be9c29b29330', author: 'Stefanie Berk', desc: 'Natural golden hour candid portrait', tags: ['portrait', 'person', 'woman', 'smile', 'face', 'people'] },
+      { id: '1486406146926-c627a92ad1ab', author: 'Simone Hutsch', desc: 'Geometric blue glass modern skyscraper architecture', tags: ['architecture', 'building', 'geometry', 'skyscraper', 'modern', 'glass'] },
+      { id: '1447752875215-b2761acb3c5d', author: 'Jeremy Thomas', desc: 'Vibrant autumn foliage over scenic forest footbridge', tags: ['autumn', 'fall', 'leaves', 'forest', 'bridge', 'trees', 'nature'] },
+      { id: '1519681393784-d120267933ba', author: 'Benjamin Davies', desc: 'Starry night sky and Milky Way over snow-capped peaks', tags: ['stars', 'night', 'sky', 'mountain', 'snow', 'galaxy', 'astronomy'] },
+      { id: '1492691527719-9d1e07e534b4', author: 'Eberhard Grossgasteiger', desc: 'Quiet rain drops falling in deep mountain valley', tags: ['rain', 'mountain', 'nature', 'clouds', 'valley', 'weather'] },
+      { id: '1433086966358-54859d0ed716', author: 'Dustin Lee', desc: 'Lush canyon suspension bridge surrounded by waterfalls', tags: ['bridge', 'canyon', 'waterfall', 'nature', 'adventure', 'hiking'] },
+      { id: '1469474968028-56623f02e42e', author: 'David Marcu', desc: 'Solitary wanderer at dusk looking over valley', tags: ['wanderer', 'person', 'travel', 'hike', 'sunset', 'adventure'] },
+      { id: '1514432324607-a09d9b4aefdd', author: 'Nathan Dumlao', desc: 'Artisan pour-over coffee brewing in modern cafe', tags: ['coffee', 'cafe', 'brew', 'barista', 'drink', 'morning'] },
+      { id: '1501785888041-af3ef285b470', author: 'Pietro De Grandi', desc: 'Emerald alpine lake surrounded by pine mountain slopes', tags: ['lake', 'mountain', 'water', 'nature', 'emerald', 'trees', 'scenic'] },
+      { id: '1470770841072-f978cf4d019e', author: 'Tanner Boriack', desc: 'Peaceful cottage by the tranquil lake at sunset', tags: ['lake', 'sunset', 'cottage', 'house', 'water', 'peaceful'] }
     ];
 
     function getCuratedBatch(page, size) {
@@ -49,6 +57,7 @@
           id: cycle === 0 ? item.id : `${item.id}-${page}-${i}`,
           author: item.author,
           description: item.desc,
+          tags: item.tags,
           download_url: `https://images.unsplash.com/photo-${item.id}?w=1200&auto=format&fit=crop&q=80${cycle > 0 ? `&sig=${page * 100 + i}` : ''}`
         };
       });
@@ -164,7 +173,11 @@
           if (!res.ok) throw new Error();
           const data = await res.json();
           if (!Array.isArray(data) || !data.length) throw new Error();
-          newBatch = data.filter(p => p && p.download_url);
+          newBatch = data.filter(p => p && p.download_url).map(p => ({
+            ...p,
+            description: p.description || `Photograph by ${p.author}`,
+            tags: [p.author.toLowerCase(), 'photography', 'art', 'scene']
+          }));
         } catch {
           newBatch = getCuratedBatch(page, PAGE_SIZE);
           src = 'curated';
@@ -193,11 +206,33 @@
       }, [loadPage, hasMore, activeTab, searchQuery]);
 
       const displayedPhotos = useMemo(() => {
-        let list = photos;
+        const q = searchQuery.trim().toLowerCase();
+
+        // When searching, query across currently loaded photos AND the curated catalog
+        // so requested categories (e.g., laptop, coffee, mountain, desk) match immediately!
+        let candidates = photos;
+        if (q) {
+          const loadedIds = new Set(photos.map(p => p.id));
+          const catalogMatches = CURATED_ARCHIVE.map(item => ({
+            id: item.id,
+            author: item.author,
+            description: item.desc,
+            tags: item.tags,
+            download_url: `https://images.unsplash.com/photo-${item.id}?w=1200&auto=format&fit=crop&q=80`
+          })).filter(item => !loadedIds.has(item.id));
+
+          candidates = [...photos, ...catalogMatches];
+        }
+
+        let list = candidates;
         if (activeTab === 'liked') list = list.filter(p => (likes[p.id] || 0) > 0);
-        if (searchQuery.trim()) {
-          const q = searchQuery.toLowerCase();
-          list = list.filter(p => (p.author && p.author.toLowerCase().includes(q)) || (p.description && p.description.toLowerCase().includes(q)));
+        if (q) {
+          list = list.filter(p => {
+            const author = (p.author || '').toLowerCase();
+            const desc = (p.description || '').toLowerCase();
+            const tags = Array.isArray(p.tags) ? p.tags.join(' ').toLowerCase() : '';
+            return author.includes(q) || desc.includes(q) || tags.includes(q);
+          });
         }
         return list;
       }, [photos, activeTab, likes, searchQuery]);

@@ -16,30 +16,30 @@ const PAGE_SIZE = 12;
 
 // Curated high-resolution photography archive with guaranteed uptime & global CDN delivery
 const CURATED_ARCHIVE = [
-  { id: 'c-101', author: 'Bailey Zindel', download_url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&auto=format&fit=crop&q=80', description: 'Serene glacial valley in twilight' },
-  { id: 'c-102', author: 'Luca Bravo', download_url: 'https://images.unsplash.com/photo-1511884642898-4c92249e20b6?w=1200&auto=format&fit=crop&q=80', description: 'Misty alpine evergreen forest' },
-  { id: 'c-103', author: 'Kalvis Zellis', download_url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&auto=format&fit=crop&q=80', description: 'Fog drifting over mountain ridge' },
-  { id: 'c-104', author: 'Lukasz Szmigiel', download_url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&auto=format&fit=crop&q=80', description: 'Morning golden rays piercing canopy' },
-  { id: 'c-105', author: 'Sébastien Biette', download_url: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1200&auto=format&fit=crop&q=80', description: 'Gentle green rolling pasture' },
-  { id: 'c-106', author: 'David Marcu', download_url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&auto=format&fit=crop&q=80', description: 'Solitary wanderer at dusk' },
-  { id: 'c-107', author: 'Sean Oulashin', download_url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&auto=format&fit=crop&q=80', description: 'Quiet waves rolling over tropical shore' },
-  { id: 'c-108', author: 'Aleksandar Pasaric', download_url: 'https://images.unsplash.com/photo-1477959858617-67f30bc75b82?w=1200&auto=format&fit=crop&q=80', description: 'City lights waking at blue hour' },
-  { id: 'c-109', author: 'Kari Shea', download_url: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=1200&auto=format&fit=crop&q=80', description: 'Warm sunbeam on a quiet afternoon' },
-  { id: 'c-110', author: 'Stefanie Berk', download_url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&auto=format&fit=crop&q=80', description: 'Natural light portrait' },
-  { id: 'c-111', author: 'Simone Hutsch', download_url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80', description: 'Geometry and glass architecture' },
-  { id: 'c-112', author: 'Jeremy Thomas', download_url: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1200&auto=format&fit=crop&q=80', description: 'Vibrant autumn foliage over footbridge' },
-  { id: 'c-113', author: 'Andrew Neel', download_url: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&auto=format&fit=crop&q=80', description: 'Minimalist morning studio work desk' },
-  { id: 'c-114', author: 'Benjamin Davies', download_url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&auto=format&fit=crop&q=80', description: 'Starry sky over snow-capped peaks' },
-  { id: 'c-115', author: 'Eberhard Grossgasteiger', download_url: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200&auto=format&fit=crop&q=80', description: 'Quiet rain drops in mountain valley' },
-  { id: 'c-116', author: 'Dustin Lee', download_url: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1200&auto=format&fit=crop&q=80', description: 'Lush canyon suspension bridge' },
-  { id: 'c-117', author: 'Kaley Dykstra', download_url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&auto=format&fit=crop&q=80', description: 'First morning light over mountain ridge' },
-  { id: 'c-118', author: 'Pietro De Grandi', download_url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&auto=format&fit=crop&q=80', description: 'Emerald lake surrounded by pine slopes' },
-  { id: 'c-119', author: 'Casey Horner', download_url: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=1200&auto=format&fit=crop&q=80', description: 'Monochrome winter snow forest' },
-  { id: 'c-120', author: 'Dawid Zawiła', download_url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&auto=format&fit=crop&q=80', description: 'Golden wheat field under summer clouds' },
-  { id: 'c-121', author: 'Adrian Pelletier', download_url: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=1200&auto=format&fit=crop&q=80', description: 'Milky Way rising over desert sandstone' },
-  { id: 'c-122', author: 'Tomas Malik', download_url: 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=1200&auto=format&fit=crop&q=80', description: 'Sunlight filtering through tropical ferns' },
-  { id: 'c-123', author: 'Samuel Ferrara', download_url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&auto=format&fit=crop&q=80', description: 'Rugged alpine peaks piercing cloud cover' },
-  { id: 'c-124', author: 'Tanner Boriack', download_url: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&auto=format&fit=crop&q=80', description: 'Cottage by the tranquil lake at sunset' }
+  { id: '1498050108023-c5249f4df085', author: 'Christopher Gower', download_url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&auto=format&fit=crop&q=80', description: 'Minimalist workspace with modern laptop computer and coffee', tags: ['laptop', 'computer', 'macbook', 'desk', 'workspace', 'coding', 'coffee', 'tech'] },
+  { id: '1506744038136-46273834b3fb', author: 'Bailey Zindel', download_url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&auto=format&fit=crop&q=80', description: 'Serene glacial valley in twilight mountains', tags: ['mountain', 'nature', 'landscape', 'valley', 'twilight', 'scenic'] },
+  { id: '1517694712202-14dd9538aa97', author: 'Ilya Pavlov', download_url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&auto=format&fit=crop&q=80', description: 'Code editor open on laptop computer on wooden desk', tags: ['laptop', 'computer', 'code', 'programming', 'developer', 'screen', 'tech', 'desk'] },
+  { id: '1511884642898-4c92249e20b6', author: 'Luca Bravo', download_url: 'https://images.unsplash.com/photo-1511884642898-4c92249e20b6?w=1200&auto=format&fit=crop&q=80', description: 'Misty alpine evergreen forest and pines', tags: ['forest', 'trees', 'mist', 'alpine', 'fog', 'nature', 'evergreen'] },
+  { id: '1496181133206-80ce9b88a853', author: 'Ales Nesetril', download_url: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&auto=format&fit=crop&q=80', description: 'Sleek silver laptop on minimal creative design desk', tags: ['laptop', 'computer', 'macbook', 'desk', 'workspace', 'minimal', 'design'] },
+  { id: '1509042239860-f550ce710b93', author: 'Nate Dumlao', download_url: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200&auto=format&fit=crop&q=80', description: 'Warm morning latte coffee with art in ceramic cup', tags: ['coffee', 'cafe', 'latte', 'morning', 'drink', 'cup', 'breakfast'] },
+  { id: '1470071459604-3b5ec3a7fe05', author: 'Kalvis Zellis', download_url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&auto=format&fit=crop&q=80', description: 'Fog drifting over mountain ridge at sunrise', tags: ['mountain', 'fog', 'sunrise', 'ridge', 'clouds', 'nature'] },
+  { id: '1531297484001-80022131f5a1', author: 'Desola Lanre-Ologun', download_url: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1200&auto=format&fit=crop&q=80', description: 'High-tech laptop illuminated on modern dark workspace', tags: ['laptop', 'computer', 'technology', 'macbook', 'gadget', 'work', 'desk'] },
+  { id: '1441974231531-c6227db76b6e', author: 'Lukasz Szmigiel', download_url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&auto=format&fit=crop&q=80', description: 'Morning golden rays piercing woodland canopy', tags: ['forest', 'sunlight', 'trees', 'nature', 'morning', 'woods'] },
+  { id: '1499750310107-5fef28a66643', author: 'Andrew Neel', download_url: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&auto=format&fit=crop&q=80', description: 'Minimalist morning studio work desk with laptop and notebook', tags: ['laptop', 'computer', 'desk', 'studio', 'notebook', 'workspace', 'coffee'] },
+  { id: '1472214103451-9374bd1c798e', author: 'Sébastien Biette', download_url: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1200&auto=format&fit=crop&q=80', description: 'Gentle green rolling pasture with wildflowers', tags: ['nature', 'field', 'meadow', 'pasture', 'green', 'landscape'] },
+  { id: '1507525428034-b723cf961d3e', author: 'Sean Oulashin', download_url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&auto=format&fit=crop&q=80', description: 'Quiet turquoise waves rolling over tropical sandy shore', tags: ['ocean', 'beach', 'sea', 'water', 'tropical', 'sand', 'summer', 'waves'] },
+  { id: '1477959858617-67f30bc75b82', author: 'Aleksandar Pasaric', download_url: 'https://images.unsplash.com/photo-1477959858617-67f30bc75b82?w=1200&auto=format&fit=crop&q=80', description: 'Glowing city lights and modern skyline at blue hour', tags: ['city', 'skyline', 'architecture', 'urban', 'night', 'buildings'] },
+  { id: '1518791841217-8f162f1e1131', author: 'Kari Shea', download_url: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=1200&auto=format&fit=crop&q=80', description: 'Warm sunbeam on a quiet cozy afternoon', tags: ['sunlight', 'warmth', 'indoor', 'cozy', 'peaceful'] },
+  { id: '1494790108377-be9c29b29330', author: 'Stefanie Berk', download_url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&auto=format&fit=crop&q=80', description: 'Natural golden hour candid portrait', tags: ['portrait', 'person', 'woman', 'smile', 'face', 'people'] },
+  { id: '1486406146926-c627a92ad1ab', author: 'Simone Hutsch', download_url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80', description: 'Geometric blue glass modern skyscraper architecture', tags: ['architecture', 'building', 'geometry', 'skyscraper', 'modern', 'glass'] },
+  { id: '1447752875215-b2761acb3c5d', author: 'Jeremy Thomas', download_url: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1200&auto=format&fit=crop&q=80', description: 'Vibrant autumn foliage over scenic forest footbridge', tags: ['autumn', 'fall', 'leaves', 'forest', 'bridge', 'trees', 'nature'] },
+  { id: '1519681393784-d120267933ba', author: 'Benjamin Davies', download_url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&auto=format&fit=crop&q=80', description: 'Starry night sky and Milky Way over snow-capped peaks', tags: ['stars', 'night', 'sky', 'mountain', 'snow', 'galaxy', 'astronomy'] },
+  { id: '1492691527719-9d1e07e534b4', author: 'Eberhard Grossgasteiger', download_url: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200&auto=format&fit=crop&q=80', description: 'Quiet rain drops falling in deep mountain valley', tags: ['rain', 'mountain', 'nature', 'clouds', 'valley', 'weather'] },
+  { id: '1433086966358-54859d0ed716', author: 'Dustin Lee', download_url: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1200&auto=format&fit=crop&q=80', description: 'Lush canyon suspension bridge surrounded by waterfalls', tags: ['bridge', 'canyon', 'waterfall', 'nature', 'adventure', 'hiking'] },
+  { id: '1469474968028-56623f02e42e', author: 'David Marcu', download_url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&auto=format&fit=crop&q=80', description: 'Solitary wanderer at dusk looking over valley', tags: ['wanderer', 'person', 'travel', 'hike', 'sunset', 'adventure'] },
+  { id: '1514432324607-a09d9b4aefdd', author: 'Nathan Dumlao', download_url: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1200&auto=format&fit=crop&q=80', description: 'Artisan pour-over coffee brewing in modern cafe', tags: ['coffee', 'cafe', 'brew', 'barista', 'drink', 'morning'] },
+  { id: '1501785888041-af3ef285b470', author: 'Pietro De Grandi', download_url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&auto=format&fit=crop&q=80', description: 'Emerald alpine lake surrounded by pine mountain slopes', tags: ['lake', 'mountain', 'water', 'nature', 'emerald', 'trees', 'scenic'] },
+  { id: '1470770841072-f978cf4d019e', author: 'Tanner Boriack', download_url: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&auto=format&fit=crop&q=80', description: 'Peaceful cottage by the tranquil lake at sunset', tags: ['lake', 'sunset', 'cottage', 'house', 'water', 'peaceful'] }
 ];
 
 function getCuratedBatch(page, size) {
@@ -217,7 +217,11 @@ function GalleryApp() {
       const data = await response.json();
       if (!Array.isArray(data) || data.length === 0) throw new Error('Empty response');
 
-      newPhotos = data.filter((p) => p && p.id && p.download_url);
+      newPhotos = data.filter((p) => p && p.id && p.download_url).map(p => ({
+        ...p,
+        description: p.description || `Photograph by ${p.author}`,
+        tags: [p.author.toLowerCase(), 'photography', 'art', 'scene']
+      }));
       sourceUsed = 'picsum';
     } catch {
       // Seamlessly activate curated archive without interrupting user experience
@@ -266,16 +270,35 @@ function GalleryApp() {
 
   // Filtered photos based on active tab and search query
   const displayedPhotos = useMemo(() => {
-    let result = photos;
+    const q = searchQuery.trim().toLowerCase();
+
+    // When searching, query across currently loaded photos AND the curated catalog
+    // so requested categories (e.g., laptop, coffee, mountain, desk) match immediately!
+    let candidates = photos;
+    if (q) {
+      const loadedIds = new Set(photos.map(p => p.id));
+      const catalogMatches = CURATED_ARCHIVE.map(item => ({
+        id: item.id,
+        author: item.author,
+        description: item.description,
+        tags: item.tags,
+        download_url: item.download_url
+      })).filter(item => !loadedIds.has(item.id));
+
+      candidates = [...photos, ...catalogMatches];
+    }
+
+    let result = candidates;
     if (activeTab === 'liked') {
       result = result.filter((p) => (likes[p.id] || 0) > 0);
     }
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      result = result.filter((p) => 
-        (p.author && p.author.toLowerCase().includes(q)) ||
-        (p.description && p.description.toLowerCase().includes(q))
-      );
+    if (q) {
+      result = result.filter((p) => {
+        const author = (p.author || '').toLowerCase();
+        const desc = (p.description || '').toLowerCase();
+        const tags = Array.isArray(p.tags) ? p.tags.join(' ').toLowerCase() : '';
+        return author.includes(q) || desc.includes(q) || tags.includes(q);
+      });
     }
     return result;
   }, [photos, activeTab, likes, searchQuery]);
