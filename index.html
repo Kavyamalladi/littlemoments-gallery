@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>littlemoments — A Collection of Everyday Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://unpkg.com/react@18.2.0/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useCallback, useEffect, useMemo, useRef, useState } = React;
+    const PAGE_SIZE = 12;
+
+    const CURATED_ARCHIVE = [
+      { id: '1506744038136-46273834b3fb', author: 'Bailey Zindel', desc: 'Serene glacial valley in twilight' },
+      { id: '1511884642898-4c92249e20b6', author: 'Luca Bravo', desc: 'Misty alpine evergreen forest' },
+      { id: '1470071459604-3b5ec3a7fe05', author: 'Kalvis Zellis', desc: 'Fog drifting over mountain ridge' },
+      { id: '1441974231531-c6227db76b6e', author: 'Lukasz Szmigiel', desc: 'Morning golden rays piercing canopy' },
+      { id: '1472214103451-9374bd1c798e', author: 'Sébastien Biette', desc: 'Gentle green rolling pasture' },
+      { id: '1469474968028-56623f02e42e', author: 'David Marcu', desc: 'Solitary wanderer at dusk' },
+      { id: '1507525428034-b723cf961d3e', author: 'Sean Oulashin', desc: 'Quiet waves rolling over tropical shore' },
+      { id: '1477959858617-67f30bc75b82', author: 'Aleksandar Pasaric', desc: 'City lights waking at blue hour' },
+      { id: '1518791841217-8f162f1e1131', author: 'Kari Shea', desc: 'Warm sunbeam on a quiet afternoon' },
+      { id: '1494790108377-be9c29b29330', author: 'Stefanie Berk', desc: 'Natural light portrait' },
+      { id: '1486406146926-c627a92ad1ab', author: 'Simone Hutsch', desc: 'Geometry and glass architecture' },
+      { id: '1447752875215-b2761acb3c5d', author: 'Jeremy Thomas', desc: 'Vibrant autumn foliage over footbridge' },
+      { id: '1499750310107-5fef28a66643', author: 'Andrew Neel', desc: 'Minimalist morning studio work desk' },
+      { id: '1519681393784-d120267933ba', author: 'Benjamin Davies', desc: 'Starry sky over snow-capped peaks' },
+      { id: '1492691527719-9d1e07e534b4', author: 'Eberhard Grossgasteiger', desc: 'Quiet rain drops in mountain valley' },
+      { id: '1433086966358-54859d0ed716', author: 'Dustin Lee', desc: 'Lush canyon suspension bridge' }
+    ];
+
+    function getCuratedBatch(page, size) {
+      const start = (page - 1) * size;
+      const count = CURATED_ARCHIVE.length;
+      return Array.from({ length: size }, (_, i) => {
+        const item = CURATED_ARCHIVE[(start + i) % count];
+        const cycle = Math.floor((start + i) / count);
+        return {
+          id: cycle === 0 ? item.id : `${item.id}-${page}-${i}`,
+          author: item.author,
+          description: item.desc,
+          download_url: `https://images.unsplash.com/photo-${item.id}?w=1200&auto=format&fit=crop&q=80${cycle > 0 ? `&sig=${page * 100 + i}` : ''}`
+        };
+      });
+    }
+
+    function PhotoCard({ photo, likes, onLike, onOpenModal, index }) {
+      const [loaded, setLoaded] = useState(false);
+      return (
+        <article className="photo-card" onClick={() => onOpenModal(photo)}>
+          <div className={`photo-frame ${!loaded ? 'is-loading' : ''}`}>
+            <img
+              src={photo.download_url}
+              alt={`A photo by ${photo.author}`}
+              loading={index < 4 ? 'eager' : 'lazy'}
+              onLoad={() => setLoaded(true)}
+              onError={(e) => { e.currentTarget.dataset.failed = 'true'; setLoaded(true); }}
+            />
+            <div className="photo-index">{String(index + 1).padStart(2, '0')}</div>
+          </div>
+          <div className="photo-caption" onClick={(e) => e.stopPropagation()}>
+            <div className="author-block" onClick={() => onOpenModal(photo)}>
+              <span className="author-label">Photograph by</span>
+              <span className="author-name">{photo.author || 'Unknown'}</span>
+            </div>
+            <button className={`like-button ${likes > 0 ? 'is-liked' : ''}`} onClick={onLike}>
+              <i className="fa-solid fa-heart" />
+              <span>{likes}</span>
+            </button>
+          </div>
+        </article>
+      );
+    }
+
+    function LightboxModal({ photo, likes, onLike, onClose }) {
+      const [copied, setCopied] = useState(false);
+      useEffect(() => {
+        const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+      }, [onClose]);
+
+      if (!photo) return null;
+      const handleShare = () => {
+        navigator.clipboard?.writeText(photo.download_url);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      };
+
+      return (
+        <div className="modal-backdrop" onClick={onClose} role="dialog">
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={onClose}><i className="fa-solid fa-xmark" /></button>
+            <div className="modal-image-wrapper">
+              <img src={photo.download_url} alt={`Photograph by ${photo.author}`} />
+            </div>
+            <div className="modal-details">
+              <div>
+                <span className="modal-author-label">Photograph by</span>
+                <h3 className="modal-author">{photo.author}</h3>
+                {photo.description && <p className="modal-desc">{photo.description}</p>}
+              </div>
+              <div className="modal-actions">
+                <button className={`like-button ${likes > 0 ? 'is-liked' : ''}`} onClick={onLike}>
+                  <i className="fa-solid fa-heart" />
+                  <span>{likes}</span>
+                </button>
+                <button className="action-button" onClick={handleShare}>
+                  <i className="fa-solid fa-share-nodes" />
+                  <span>{copied ? 'Copied!' : 'Share'}</span>
+                </button>
+                <a className="action-button primary" href={photo.download_url} target="_blank" rel="noopener noreferrer">
+                  <i className="fa-solid fa-download" />
+                  <span>Original</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function GalleryApp() {
+      const [photos, setPhotos] = useState([]);
+      const [likes, setLikes] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('little_moments_likes') || '{}'); } catch { return {}; }
+      });
+      const [page, setPage] = useState(1);
+      const [loading, setLoading] = useState(false);
+      const [hasMore, setHasMore] = useState(true);
+      const [feedSource, setFeedSource] = useState('curated');
+      const [activeTab, setActiveTab] = useState('all');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [modalPhoto, setModalPhoto] = useState(null);
+      const sentinelRef = useRef(null);
+      const loadingRef = useRef(false);
+
+      useEffect(() => {
+        try { localStorage.setItem('little_moments_likes', JSON.stringify(likes)); } catch {}
+      }, [likes]);
+
+      const loadPage = useCallback(async () => {
+        if (loadingRef.current) return;
+        loadingRef.current = true;
+        setLoading(true);
+
+        let newBatch = [];
+        let src = 'picsum';
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 3500);
+          const res = await fetch(`https://picsum.photos/v2/list?page=${page}&limit=${PAGE_SIZE}`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) throw new Error();
+          const data = await res.json();
+          if (!Array.isArray(data) || !data.length) throw new Error();
+          newBatch = data.filter(p => p && p.download_url);
+        } catch {
+          newBatch = getCuratedBatch(page, PAGE_SIZE);
+          src = 'curated';
+        }
+
+        setFeedSource(src);
+        setPhotos(curr => {
+          const ids = new Set(curr.map(p => p.id));
+          return [...curr, ...newBatch.filter(p => !ids.has(p.id))];
+        });
+        setPage(p => p + 1);
+        loadingRef.current = false;
+        setLoading(false);
+      }, [page]);
+
+      useEffect(() => { loadPage(); }, []);
+
+      useEffect(() => {
+        const el = sentinelRef.current;
+        if (!el || !hasMore || activeTab === 'liked' || searchQuery) return;
+        const obs = new IntersectionObserver(entries => {
+          if (entries[0]?.isIntersecting) loadPage();
+        }, { rootMargin: '500px 0px' });
+        obs.observe(el);
+        return () => obs.disconnect();
+      }, [loadPage, hasMore, activeTab, searchQuery]);
+
+      const displayedPhotos = useMemo(() => {
+        let list = photos;
+        if (activeTab === 'liked') list = list.filter(p => (likes[p.id] || 0) > 0);
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          list = list.filter(p => (p.author && p.author.toLowerCase().includes(q)) || (p.description && p.description.toLowerCase().includes(q)));
+        }
+        return list;
+      }, [photos, activeTab, likes, searchQuery]);
+
+      const totalLikes = useMemo(() => Object.values(likes).filter(c => c > 0).length, [likes]);
+
+      return (
+        <main className="gallery-page">
+          <header className="site-header">
+            <a className="wordmark" href="#top">
+              <span className="brand-mark"><i className="fa-solid fa-image" /></span>
+              <span>little<span className="wordmark-light">moments</span></span>
+            </a>
+            <span className="header-note">A collection of everyday beauty</span>
+            <div className="header-counter">
+              <i className={feedSource === 'curated' ? 'status-curated' : 'status-live'} />
+              <span>{feedSource === 'curated' ? 'CURATED ARCHIVE' : 'LIVE FEED'}</span>
+            </div>
+          </header>
+
+          <section className="intro" id="top">
+            <p className="eyebrow"><span /> A DAILY GALLERY <span /></p>
+            <h1>Look a little<br /><em>closer.</em></h1>
+            <p className="intro-copy">Small details, faraway places, and the lovely things in between. Take your time.</p>
+            
+            <div className="gallery-controls">
+              <div className="search-box">
+                <i className="fa-solid fa-magnifying-glass search-icon" />
+                <input 
+                  type="text" 
+                  placeholder="Search by photographer or scene…" 
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                />
+                {searchQuery && (
+                  <button className="search-clear" onClick={() => setSearchQuery('')}>
+                    <i className="fa-solid fa-xmark" />
+                  </button>
+                )}
+              </div>
+
+              <div className="filter-tabs">
+                <button className={`filter-tab ${activeTab === 'all' ? 'active' : ''}`} onClick={() => setActiveTab('all')}>
+                  All Moments <span className="tab-badge">{photos.length}</span>
+                </button>
+                <button className={`filter-tab ${activeTab === 'liked' ? 'active' : ''}`} onClick={() => setActiveTab('liked')}>
+                  <span className="tab-heart"><i className="fa-solid fa-heart" /></span> Liked <span className="tab-badge">{totalLikes}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="intro-rule"><span /> <span>SCROLL TO WANDER</span> <span /></div>
+          </section>
+
+          <section className="gallery">
+            {displayedPhotos.map((photo, i) => (
+              <PhotoCard 
+                key={photo.id} 
+                photo={photo} 
+                index={i} 
+                likes={likes[photo.id] || 0} 
+                onLike={() => setLikes(curr => ({ ...curr, [photo.id]: (curr[photo.id] || 0) + 1 }))}
+                onOpenModal={setModalPhoto}
+              />
+            ))}
+          </section>
+
+          <div ref={sentinelRef} className="load-area">
+            {loading && (
+              <div className="loading-state">
+                <span className="spinner" />
+                <span>{photos.length ? 'Finding another moment…' : 'Gathering the first photos…'}</span>
+              </div>
+            )}
+            {!loading && hasMore && activeTab === 'all' && !searchQuery && (
+              <button className="manual-load" onClick={loadPage}>Load more photos</button>
+            )}
+          </div>
+
+          {modalPhoto && (
+            <LightboxModal 
+              photo={modalPhoto}
+              likes={likes[modalPhoto.id] || 0}
+              onLike={() => setLikes(curr => ({ ...curr, [modalPhoto.id]: (curr[modalPhoto.id] || 0) + 1 }))}
+              onClose={() => setModalPhoto(null)}
+            />
+          )}
+
+          <footer className="site-footer">
+            <span>MADE FOR SLOW SCROLLING</span>
+            <span>{feedSource === 'curated' ? 'CURATED ARCHIVE VIA UNSPLASH' : 'IMAGES VIA PICSUM'}</span>
+          </footer>
+        </main>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<GalleryApp />);
+  </script>
+</body>
+</html>
