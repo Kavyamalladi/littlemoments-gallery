@@ -47,10 +47,19 @@
       { id: '1470770841072-f978cf4d019e', author: 'Tanner Boriack', desc: 'Peaceful cottage by the tranquil lake at sunset', tags: ['lake', 'sunset', 'cottage', 'house', 'water', 'peaceful'] }
     ];
 
+    function jumbleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function getCuratedBatch(page, size) {
       const start = (page - 1) * size;
       const count = CURATED_ARCHIVE.length;
-      return Array.from({ length: size }, (_, i) => {
+      const batch = Array.from({ length: size }, (_, i) => {
         const item = CURATED_ARCHIVE[(start + i) % count];
         const cycle = Math.floor((start + i) / count);
         return {
@@ -61,6 +70,7 @@
           download_url: `https://images.unsplash.com/photo-${item.id}?w=1200&auto=format&fit=crop&q=80${cycle > 0 ? `&sig=${page * 100 + i}` : ''}`
         };
       });
+      return jumbleArray(batch);
     }
 
     function PhotoCard({ photo, likes, onLike, onOpenModal, index }) {
@@ -183,6 +193,8 @@
           src = 'curated';
         }
 
+        newBatch = jumbleArray(newBatch);
+
         setFeedSource(src);
         setPhotos(curr => {
           const ids = new Set(curr.map(p => p.id));
@@ -251,6 +263,10 @@
         });
       }
 
+      function jumbleAllPhotos() {
+        setPhotos(curr => jumbleArray(curr));
+      }
+
       return (
         <main className="gallery-page">
           <header className="site-header">
@@ -292,6 +308,9 @@
                 </button>
                 <button className={`filter-tab ${activeTab === 'liked' ? 'active' : ''}`} onClick={() => setActiveTab('liked')}>
                   <span className="tab-heart"><i className="fa-solid fa-heart" /></span> Liked <span className="tab-badge">{totalLikes}</span>
+                </button>
+                <button className="filter-tab" onClick={jumbleAllPhotos} title="Jumble photos in random order">
+                  <span className="tab-heart"><i className="fa-solid fa-shuffle" /></span> Jumble
                 </button>
               </div>
             </div>

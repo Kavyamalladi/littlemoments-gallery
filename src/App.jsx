@@ -8,7 +8,8 @@ import {
   faMagnifyingGlass, 
   faDownload, 
   faShareNodes,
-  faSliders
+  faSliders,
+  faShuffle
 } from '@fortawesome/free-solid-svg-icons';
 import './App.css';
 
@@ -42,6 +43,15 @@ const CURATED_ARCHIVE = [
   { id: '1470770841072-f978cf4d019e', author: 'Tanner Boriack', download_url: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&auto=format&fit=crop&q=80', description: 'Peaceful cottage by the tranquil lake at sunset', tags: ['lake', 'sunset', 'cottage', 'house', 'water', 'peaceful'] }
 ];
 
+function jumbleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function getCuratedBatch(page, size) {
   const start = (page - 1) * size;
   const count = CURATED_ARCHIVE.length;
@@ -56,7 +66,7 @@ function getCuratedBatch(page, size) {
       download_url: cycle === 0 ? base.download_url : `${base.download_url}&sig=${page * 100 + i}`
     });
   }
-  return result;
+  return jumbleArray(result);
 }
 
 function PhotoCard({ photo, likes, onLike, onOpenModal, index }) {
@@ -229,6 +239,8 @@ function GalleryApp() {
       sourceUsed = 'curated';
     }
 
+    newPhotos = jumbleArray(newPhotos);
+
     setFeedSource(sourceUsed);
     setPhotos((current) => {
       const seen = new Set(current.map((p) => p.id));
@@ -266,6 +278,10 @@ function GalleryApp() {
       }
       return updated;
     });
+  }
+
+  function jumbleAllPhotos() {
+    setPhotos((current) => jumbleArray(current));
   }
 
   // Filtered photos based on active tab and search query
@@ -356,6 +372,13 @@ function GalleryApp() {
               onClick={() => setActiveTab('liked')}
             >
               <FontAwesomeIcon icon={faHeart} className="tab-heart" /> Liked <span className="tab-badge">{totalLikedCount}</span>
+            </button>
+            <button 
+              className="filter-tab"
+              onClick={jumbleAllPhotos}
+              title="Jumble photos in random order"
+            >
+              <FontAwesomeIcon icon={faShuffle} className="tab-heart" /> Jumble
             </button>
           </div>
         </div>
