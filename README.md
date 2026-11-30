@@ -2,8 +2,9 @@
 
 A minimalist, editorial photography gallery built with React. Features infinite scrolling photo feeds, automatic fallback resiliency, interactive like counters with localStorage persistence, an interactive lightbox modal, real-time search, and a curated favorites filter.
 
-## Live Demo
+## Live Demo & Repository
 - **Vercel Production Deployment**: [https://little-moments-gallery-kavyas-projects-b5f3fef6.vercel.app](https://little-moments-gallery-kavyas-projects-b5f3fef6.vercel.app)
+- **GitHub Repository**: [https://github.com/Kavyamalladi/littlemoments-gallery](https://github.com/Kavyamalladi/littlemoments-gallery)
 
 ## Project Structure
 
@@ -24,9 +25,10 @@ little-moments-gallery/
 ## Features
 
 - **Bulletproof Resiliency**: Tries the live Picsum feed, and automatically & seamlessly falls back to a high-resolution curated archive via Unsplash CDN if Picsum is down or blocked.
-- **Interactive Likes & Persistence**: Heart any photo with instant feedback and animated pop effect; likes are automatically saved in `localStorage` across page refreshes.
+- **Toggle Likes & Persistence**: Heart any photo to toggle between liked and unliked states with animated pop effect; likes are automatically saved in `localStorage` across page refreshes.
 - **Lightbox Photo Modal**: Click any photo to inspect it in a full-screen view with scene descriptions, author portfolio attribution, share link copier, and direct high-res download.
-- **Instant Search**: Search through photos in real-time by photographer name or scene description.
+- **Smart Category & Tag Search**: Search through photos in real-time by photographer name, object, or scene (e.g. `laptop`, `coffee`, `mountain`, `desk`, `forest`, `city`).
+- **Dynamic Jumble & Shuffle**: Photos are randomized on load with an interactive "Jumble" button to reshuffle moments in real time.
 - **Favorites Filter**: Switch between "All Moments" and "Liked" to view your personal curated gallery.
 - **Infinite Scrolling**: IntersectionObserver sentinel dynamically loads additional photo batches as you scroll.
 - **Editorial Design**: Warm cream paper palette (`#fcfbf9`), custom serif titles (*Playfair Display*), skeleton shimmer placeholders, and a responsive grid.
